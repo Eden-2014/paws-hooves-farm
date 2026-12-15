@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Paws &amp; Hooves Maths Farm: a guide for parents</title>
+    <style>
+      :root {
+        --sky: #d8eef7;
+        --ink: #24344d;
+        --ink-soft: #55657c;
+        --paddock: #2f7a2a;
+        --hay: #f4c048;
+        --hay-soft: #fdf0c4;
+        --card: #ffffff;
+        font-family: 'Lexend', 'Segoe UI', system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--sky);
+        line-height: 1.6;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 4rem;
+      }
+      h1 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        line-height: 1.2;
+        margin: 0.5rem 0 0.25rem;
+      }
+      .lede {
+        font-size: 1.15rem;
+        color: var(--ink-soft);
+        margin-top: 0;
+      }
+      .card {
+        background: var(--card);
+        border: 3px solid var(--ink);
+        border-radius: 1.25rem;
+        padding: 1rem 1.4rem;
+        margin: 1.25rem 0;
+      }
+      .card h2 {
+        margin: 0.25rem 0 0.5rem;
+        font-size: 1.3rem;
+      }
+      .more-maths {
+        background: var(--hay-soft);
+        border-color: #b07c00;
+      }
+      .more-maths ul {
+        padding-left: 1.2rem;
+      }
+      .highlights {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+      .highlights li {
+        display: grid;
+        grid-template-columns: 2rem 1fr;
+        align-items: start;
+      }
+      .highlights span {
+        font-size: 1.3rem;
+      }
+      figure {
+        margin: 1rem 0;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border: 3px solid var(--ink);
+        border-radius: 1rem;
+        display: block;
+        background: var(--sky);
+      }
+      /* Screens with empty space below the game: show the top part. */
+      figure img.top {
+        aspect-ratio: 1280 / 690;
+        object-fit: cover;
+        object-position: top;
+      }
+      figure img.farm {
+        aspect-ratio: 1280 / 590;
+      }
+      figcaption {
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+        margin-top: 0.35rem;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+        gap: 1rem;
+      }
+      details {
+        background: var(--card);
+        border: 3px solid var(--ink);
+        border-radius: 1.25rem;
+        margin: 0.9rem 0;
+        overflow: hidden;
+      }
+      summary {
+        cursor: pointer;
+        padding: 0.9rem 1.4rem;
+        font-weight: 700;
+        font-size: 1.15rem;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: '+';
+        font-size: 1.4rem;
+        line-height: 1;
+      }
+      details[open] summary {
+        background: var(--hay-soft);
+        border-bottom: 2px solid var(--ink);
+      }
+      details[open] summary::after {
+        content: '−';
+      }
+      summary small {
+        display: block;
+        font-weight: 400;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+      }
+      .body {
+        padding: 0.5rem 1.4rem 1rem;
+        overflow-x: auto;
+      }
+      #maths table {
+        min-width: 34rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.35rem 0.5rem;
+        border-bottom: 1px solid #d5dde6;
+        vertical-align: top;
+      }
+      .note {
+        background: var(--hay-soft);
+        border-radius: 0.8rem;
+        padding: 0.6rem 0.9rem;
+      }
+      a {
+        color: #1f5fa8;
+      }
+      footer {
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+        margin-top: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="./">← Open the game</a></p>
+      <h1>Paws &amp; Hooves Maths Farm</h1>
+
+      <section class="card" aria-labelledby="summary">
+        <h2 id="summary">In short</h2>
+        <p>
+          A browser game where your child runs an animal rescue farm and bird sanctuary in Aotearoa.
+          Doing real maths (their <strong>mahi</strong>) earns Magic Treats that heal and feed
+          rescued animals. A day's session is about <strong>20 minutes</strong> (you can change
+          this) of NZ Curriculum maths, with short arcade breaks, and ends with a space-shooter game
+          and some time on the farm.
+        </p>
+        <ul class="highlights">
+          <li>
+            <span>🌱</span>
+            <div>
+              <strong>Positive by default.</strong> Questions come at the Year level each skill is
+              secure at, and mistakes are never punished: no red crosses, no lives, never the word
+              "wrong". Every answer is still recorded, so you can track progress accurately on the
+              parent page.
+            </div>
+          </li>
+          <li>
+            <span>⭐</span>
+            <div>
+              <strong>Prouder for stretching.</strong> Most questions offer a <em>Challenge</em>:
+              the same skill one Year level up. Questions cover Year 6 to Year 8 of the
+              <a href="#maths">NZ Curriculum</a>.
+            </div>
+          </li>
+          <li>
+            <span>🧱</span>
+            <div>
+              <strong>Practised until solid, then kept fit.</strong> Each skill is practised in
+              short runs until it's secure, then comes back now and then so it stays that way.
+              Skills that need more practice come back more frequently.
+            </div>
+          </li>
+          <li>
+            <span>🐾</span>
+            <div>
+              <strong>Help is always there.</strong> "Teach me" gives a short lesson before
+              answering. Two mistakes bring a step-by-step walkthrough and an easier question.
+            </div>
+          </li>
+          <li>
+            <span>🩺</span>
+            <div>
+              <strong>A check-up every 4 weeks</strong> maps progress against the curriculum for
+              you.
+            </div>
+          </li>
+          <li>
+            <span>🔒</span>
+            <div>
+              <strong>Private.</strong> No accounts, no ads, no tracking. Progress stays on the
+              device.
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <aside class="card more-maths" aria-labelledby="more-maths">
+        <h2 id="more-maths">NOTE: how to make sessions longer, for more maths</h2>
+        <p>
+          The default session is deliberately on the light side: about 20 minutes of active maths,
+          with short breaks. If you want more maths covered, you can change it at any time. Hold the
+          farm sign for 3 seconds to open the parent page, then go to
+          <em>Settings → Session length and breaks</em>:
+        </p>
+        <ul>
+          <li>
+            <strong>Active-time minimum:</strong> raise it from 20 (up to 60 minutes). This is the
+            main setting for a longer session.
+          </li>
+          <li>
+            <strong>Mahi target:</strong> raise it from 40 (up to 100) as well, because a session
+            only ends when <em>both</em> are reached.
+          </li>
+          <li>
+            <strong>Fewer breaks:</strong> set breaks to come after more correct answers (up to 15)
+            and more minutes of work (up to 10).
+          </li>
+          <li><strong>Less farm time:</strong> lower it from 5 minutes (0 turns it off).</li>
+        </ul>
+        <p>
+          After the day's session, they can start another one from the farm (<em>More mahi</em>
+          during farm time, or <em>Start today's mahi</em> after it). Extra sessions count fully in
+          the stats on the parent page; only the first each day counts towards the animals growing
+          and the paw prints.
+        </p>
+      </aside>
+
+      <figure>
+        <img
+          class="top farm"
+          src="guide/farm.png"
+          alt="The farm: six farm areas, Meg the Border Collie, a foal companion and a big Start today's mahi button"
+        />
+        <figcaption>
+          The farm, where every day starts. Each farm area is a strand of maths; Meg (left) helps,
+          and the companion (right) grows up as sessions are completed.
+        </figcaption>
+      </figure>
+
+      <details>
+        <summary>
+          <span
+            >Why it works this way<small
+              >Ministry guidance, confidence first, pride in Year 7</small
+            ></span
+          >
+        </summary>
+        <div class="body">
+          <p>
+            The Ministry of Education's advice to parents is short, regular practice (10–15 minutes,
+            3–5 times a week), mostly on the year just finished, in a positive tone, using the maths
+            words taught in class. The game follows that: sessions are short, the default is the
+            year just finished, and the language matches the classroom.
+          </p>
+          <p>
+            It rests on one rule:
+            <strong>comfortable by default, prouder for stretching.</strong> Every skill has a
+            <em>usual level</em>, the Year level it's secure at. Questions come at that level.
+            Moving up to the next Year level (a <em>Challenge</em>) is always the child's own choice
+            and is celebrated, so going into a new school year feels like something they've already
+            started on, not something to dread.
+          </p>
+          <p>
+            A skill's usual level moves up one skill at a time, once it's secure. The game asks
+            first ("You're solid on Area at Year 6. Make Year 7 your usual?"), and only a parent can
+            move one down. So the same rule works over the summer holidays and through the school
+            year.
+          </p>
+          <p>
+            Speed matters, but only against their own personal best. Nobody else's times are ever
+            shown, and a quick guess earns nothing, so rushing doesn't pay.
+          </p>
+          <p>
+            Times tables are the exception: they count as solid only when every table from 2 to 12
+            is answered right and quickly (within about 5 seconds), so they're instant recall.
+            Questions lean towards the tables that aren't there yet, and the parent page shows how
+            each table is going.
+          </p>
+        </div>
+      </details>
+
+      <details id="maths">
+        <summary>
+          <span>What maths it covers<small>Example skills, Year 6 to Year 8</small></span>
+        </summary>
+        <div class="body">
+          <p>
+            All six strands of the NZ Curriculum's Mathematics and Statistics, at Year 6, 7 and 8.
+            Each farm area is one strand. Some examples:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Strand (farm area)</th>
+                <th>Year 6</th>
+                <th>Year 7</th>
+                <th>Year 8</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Number<br /><small>Feed Store</small></th>
+                <td>
+                  Numbers to 1,000,000 and decimals; times tables to 12; 542 × 12; 75% of $224
+                </td>
+                <td>
+                  Primes, factors and multiples; square roots; order of operations; adding and
+                  subtracting negatives
+                </td>
+                <td>Cube numbers; reverse percentages; ratio; unlike denominators</td>
+              </tr>
+              <tr>
+                <th scope="row">Algebra<br /><small>Training Ring</small></th>
+                <td>Missing numbers; pattern rules and tables; plotting points</td>
+                <td>Equations like 5s + 3 = 18; rules with letters; four-quadrant coordinates</td>
+                <td>Equations with decimals; factorising; rearranging formulas</td>
+              </tr>
+              <tr>
+                <th scope="row">Measurement<br /><small>Building Yard</small></th>
+                <td>
+                  Perimeter; area of rectangles and triangles; volume in cubes; 12/24-hour time
+                </td>
+                <td>
+                  Area and volume by formula; metric conversions (724 g = 0.724 kg); timetables
+                </td>
+                <td>Missing lengths; converting volume and time units</td>
+              </tr>
+              <tr>
+                <th scope="row">Geometry<br /><small>Stables</small></th>
+                <td>
+                  2D and 3D shapes; symmetry; reflect, rotate, translate; angles with a protractor;
+                  map scales
+                </td>
+                <td>Classifying triangles; nets; unknown angles</td>
+                <td>Parts of a circle; enlargement; angle sums of polygons</td>
+              </tr>
+              <tr>
+                <th scope="row">Statistics<br /><small>Vet Clinic</small></th>
+                <td>Mean and range; trends in graphs</td>
+                <td>Mean, median, mode; dot plots; outliers</td>
+                <td>Harder data sets and graphs</td>
+              </tr>
+              <tr>
+                <th scope="row">Probability<br /><small>Show Ring</small></th>
+                <td>Listing outcomes; probability as a fraction</td>
+                <td>Experiments with many trials; complementary events</td>
+                <td>Tree diagrams; weighted dice</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The skills follow the Ministry of Education's "Mathematics and Statistics in Year 6, 7
+            and 8" pages for parents (see Sources).
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span
+            >A typical session<small
+              >About 20 minutes by default; adjustable on the parent page</small
+            ></span
+          >
+        </summary>
+        <div class="body">
+          <ol>
+            <li><strong>Start today's mahi</strong> on the farm.</li>
+            <li>
+              <strong>Questions</strong> from across the curriculum, with more from one
+              <em>focus area</em> you choose (Measurement by default). Answers are typed on a
+              keypad, picked, or built by dragging: fencing a paddock, stacking hay bales, swinging
+              a protractor.
+            </li>
+            <li>
+              <strong>Arcade breaks</strong> of about 90 seconds, after 12 correct answers and at
+              least 5 minutes of work: Show Jumper, Hay Bale Breaker, Puppy Parade and Pet Pairs.
+              They're original games with no maths in them.
+            </li>
+            <li>
+              When the <strong>Mahi Meter</strong> is full and 20 minutes of active time are done, a
+              <strong>summary</strong>, then <strong>Sky Farm Defenders</strong>, a 5-minute space
+              shooter.
+            </li>
+            <li>
+              <strong>Farm time</strong> (5 minutes by default): spend treats rescuing, healing and
+              feeding animals and dressing up the companion. Then the farm closes for the day.
+            </li>
+          </ol>
+          <p class="note">
+            <strong>Changing the length:</strong> on the parent page (hold the farm sign for 3
+            seconds), go to <em>Settings → Session length and breaks</em>. A session ends when both
+            the <em>active-time minimum</em> (0–60 minutes, 20 by default) and the
+            <em>Mahi target</em>
+            (10–100 points, 40 by default) are reached, so raise both for a longer session. Farm
+            time (0–15 minutes) and how often arcade breaks come can be changed there too.
+          </p>
+          <figure>
+            <img
+              src="guide/question.png"
+              alt="A question: what is 11:25 pm in 24-hour time, with a keypad, a Teach me button, the Mahi Meter and a Challenge: Year 7 button"
+            />
+            <figcaption>
+              A question. Along the top: the Mahi Meter, active minutes and the focus area's
+              confidence meter. Top right: the Challenge button.
+            </figcaption>
+          </figure>
+          <div class="pair">
+            <figure>
+              <img
+                class="top"
+                src="guide/break.png"
+                alt="Hay Bale Breaker, a brick-breaking style game with hay bales"
+              />
+              <figcaption>An arcade break. The hay bar at the top is the time left.</figcaption>
+            </figure>
+            <figure>
+              <img
+                class="top"
+                src="guide/finale.png"
+                alt="Sky Farm Defenders: a pixel-art space shooter with shields and squadrons of ships"
+              />
+              <figcaption>Sky Farm Defenders, the finale after a completed session.</figcaption>
+            </figure>
+          </div>
+          <p>
+            They can stop at any time and keep their treats; coming back the same day carries on
+            where they left off. Only one completed session a day counts towards growth and rewards,
+            though extra sessions for fun are fine. The Farm Diary gets a paw print for each day
+            with a completed session. There's no streak that can break and no "you missed a day".
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span
+            >Rewards, and how the Mahi Meter stops easy rewards<small
+              >Why racing through easy questions doesn't pay</small
+            ></span
+          >
+        </summary>
+        <div class="body">
+          <p>There are two separate counters:</p>
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Year 6</th>
+                <th>Year 7</th>
+                <th>Year 8</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Mahi points (how long a session lasts)</th>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <th scope="row">Magic Treats (what they spend)</th>
+                <td>1</td>
+                <td>3</td>
+                <td>5</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Mahi rises gently with the Year level, so harder work doesn't cut a session short.
+            Treats rise steeply, so harder work pays off. A session ends when the Mahi target (40)
+            <em>and</em> 20 active minutes are both reached. The clock pauses after 45 seconds with
+            no input, so leaving it open doesn't count, and a wrong answer in under 3 seconds looks
+            like a guess and earns nothing.
+          </p>
+          <p>
+            Praise is kept light so it means something: a calm "✓ Correct!" for everyday answers,
+            and a big moment for every 5 right in a row, the first Challenge of the day, or a new
+            personal best. Meg praises the work ("You worked it out"), never the child ("You're so
+            smart").
+          </p>
+          <figure>
+            <img
+              class="top"
+              src="guide/rosettes.png"
+              alt="The Rosette Room: a wall of coloured rosettes and a trophy shelf"
+            />
+            <figcaption>
+              The Rosette Room. Rosettes are for skills made solid, Year 7 and 8 work, Challenges
+              taken on, personal bests and keeping at it. A rosette is never taken away.
+            </figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>Help, Teach me and mistakes<small>Never a red cross</small></span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>
+              <strong>🐾 Teach me</strong> is on every question before they answer: a 3–5 step
+              lesson with Meg, then the question. There's no penalty and nothing marks that help was
+              used. Every lesson opened is kept in <em>Meg's Notebook</em>, with a picture glossary
+              of class vocabulary.
+            </li>
+            <li>
+              <strong>First try wrong:</strong> a gentle nudge and another go. Meg names a mistake
+              only when she has checked it ("That's the distance around the edge, the perimeter");
+              otherwise she points back to the method. She says "Nearly!" only when the answer
+              really is one small slip away.
+            </li>
+            <li>
+              <strong>Second try wrong:</strong> Meg's step-by-step walkthrough, showing the working
+              the way you'd do it in your head, then an easier "now you try" question. If they get
+              that one wrong twice too, Meg shows the answer and moves on, rather than going round
+              the same problem again.
+            </li>
+            <li>
+              <strong>✏️ On paper:</strong> where the working is a bigger sum (342 × 17, 456 ÷ 3,
+              400 − 167, 12.5 + 3.75), Meg also shows the written method from school beside her
+              in-your-head way: column adding and taking away, short and long multiplication, and
+              short division (the "bus stop"), with long division from Year 8. It builds up a column
+              at a time, with its own Next button. The × and ÷ and place-value lessons in Teach me
+              have one worked example on paper too.
+            </li>
+            <li>Missed skills come back later in the session or the next one, with new numbers.</li>
+            <li>The first time a new skill appears, Meg offers to show it first.</li>
+          </ul>
+          <figure>
+            <img
+              class="top"
+              src="guide/teach-me.png"
+              alt="A Teach me lesson on 12-hour and 24-hour time, step 1 of 4"
+            />
+            <figcaption>A Teach me lesson, opened from the question above.</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>Check-ups<small>Every 4 weeks; a guide, not a test</small></span>
+        </summary>
+        <div class="body">
+          <p>
+            The <strong>Farm Vet Check-up</strong> is 30 questions from a fixed plan: 5 for each
+            strand (2 at Year 6, 2 at Year 7 and a Year 8 "Bonus" question that can be skipped),
+            with new numbers each time so check-ups can be compared. There are no hints, no second
+            tries and no rewards until it's done, and it takes about 20–25 minutes. It replaces that
+            day's session.
+          </p>
+          <p>
+            <strong>The first comes after 3 sessions, as a baseline.</strong> After that, one comes
+            every 4 weeks. Once one is due there's a week to do it: "Not today" is allowed until the
+            last day, and Meg counts down the last 3.
+          </p>
+          <div class="pair">
+            <figure>
+              <img
+                class="top"
+                src="guide/checkup-bonus.png"
+                alt="A Year 8 Bonus check-up question with a Skip button"
+              />
+              <figcaption>A Year 8 Bonus question: have a go, or skip.</figcaption>
+            </figure>
+            <figure>
+              <img
+                class="top"
+                src="guide/checkup-result.png"
+                alt="Check-up done: grown stronger in 5 areas, 30 treats and a rosette"
+              />
+              <figcaption>
+                The child's result talks about growth only: no marks or percentages.
+              </figcaption>
+            </figure>
+          </div>
+          <p>
+            On the parent page, each check-up becomes a <strong>curriculum map</strong>: for each
+            strand, whether Year 6 is secure, Year 7 developing or secure, and Year 8 started,
+            compared with the last check-up. Skills that look shaky come back for practice sooner.
+            It's a guide for you, not a standardised test.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span
+            >The parent page and settings<small
+              >Hold the farm sign for 3 seconds to access the parent page</small
+            ></span
+          >
+        </summary>
+        <div class="body">
+          <p>
+            Press and hold the farm's name sign (top left of the farm) for 3 seconds. There's no
+            PIN: the gesture keeps the page out of the way, not out of reach.
+          </p>
+          <ul>
+            <li>
+              <strong>Stats</strong>, filtered by week, strand and Year level: sessions and active
+              minutes, accuracy and Challenge rate, each skill's status (New, Learning, Solid, Match
+              fit), a dot a week showing whether it held, questions per minute, confidence, a log of
+              questions they got wrong with the answers they gave, and the check-up maps. Speed and
+              that log are shown to parents only.
+            </li>
+            <li>
+              <strong>Settings:</strong> the focus area and its share of questions (follow the class
+              topic during term), the usual level of any skill or strand, session length, how often
+              breaks come, farm time, Year 8 on or off, sound, rest days, and
+              <em>Guest games</em> (the arcade for a brother or sister, with separate scores,
+              without touching anyone's maths).
+            </li>
+            <li>
+              <strong>Tools:</strong> automatic backups to a folder, moving progress to another
+              device, and a full reset (type RESET).
+            </li>
+          </ul>
+          <figure>
+            <img
+              class="top"
+              src="guide/parent-stats.png"
+              alt="The parent page's Stats tab: sessions, a diary calendar and an accuracy table by strand and Year level"
+            />
+            <figcaption>The parent page (demo data).</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span>Privacy and saving<small>Nothing leaves the device</small></span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>
+              No accounts, logins, ads, analytics or tracking. The game makes no requests to any
+              other website.
+            </li>
+            <li>
+              Progress is saved in the browser on the device. It works offline once it has loaded.
+            </li>
+            <li>
+              <strong>Keep the same browser,</strong> and don't clear its "cookies and site data":
+              that erases the farm. Clearing history alone is fine.
+            </li>
+            <li>
+              <strong>Back up.</strong> On a laptop with Chrome or Edge, choose a backup folder on
+              the parent page (Tools), for example inside OneDrive; a backup is saved there after
+              every session. Otherwise, download a save file now and then. To restore, import the
+              file on the same page.
+            </li>
+            <li>
+              <strong>On an iPad,</strong> open it in Safari, press Share, then
+              <em>Add to Home Screen</em>, and always play from that icon. Safari can clear a
+              website's data after about a week without a visit otherwise.
+            </li>
+            <li>
+              On a laptop it can be installed as an app from Chrome or Edge, so it opens in its own
+              window.
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="sharing">
+        <summary>
+          <span>Sharing<small>Giving another family their own blank game</small></span>
+        </summary>
+        <div class="body">
+          <p>
+            The game can be shared freely. Everyone who opens it gets a
+            <strong>brand-new, blank farm</strong>: no progress, rosettes or settings from anyone
+            else, because each farm is kept only on the device it's played on. Nothing about your
+            child goes with the link.
+          </p>
+          <ol>
+            <li>
+              Open the game and copy the address from the browser's address bar:
+              <strong>https://eden-2014.github.io/paws-hooves-farm/</strong>
+            </li>
+            <li>Send it by message or email, with the link to this guide so they can set it up.</li>
+            <li>
+              They open it on the device their child will use, and it starts at the beginning. They
+              have their own parent page (hold the farm sign for 3 seconds) to set session length,
+              Year levels and rest days.
+            </li>
+            <li>
+              On an iPad they should use <em>Add to Home Screen</em> in Safari; on a laptop they can
+              install it from Chrome or Edge (see above).
+            </li>
+          </ol>
+          <p>
+            Two children on the same device? Each needs their own browser profile or device, because
+            a device holds one farm. For a brother or sister who just wants to play, switch on
+            <em>Guest games</em> on the parent page instead; they don't touch the main farm.
+          </p>
+          <p>
+            <strong>Also:</strong> to show progress to a teacher or caregiver, take a screenshot of
+            the parent page's <em>Stats</em> tab. To move <em>your</em> farm (not a blank one) to a
+            new device, use <em>Tools</em> &rarr; <em>Download save file</em>, then
+            <em>Import save file</em> on the new device; importing replaces whatever farm is there.
+          </p>
+        </div>
+      </details>
+
+      <details id="sources">
+        <summary>Sources</summary>
+        <div class="body">
+          <p>
+            Curriculum content and the advice on short, regular, positive practice come from the
+            Ministry of Education:
+          </p>
+          <ul>
+            <li>
+              <a
+                href="https://www.education.govt.nz/parents-and-caregivers/schools-year-0-13/parent-portal/guide-for-the-new-zealand-curriculum-years-0-to-8/year-6-new-zealand-curriculum/maths-and-statistics-in-year-6"
+                >Mathematics and Statistics in Year 6</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.education.govt.nz/parents-and-caregivers/schools-year-0-13/parent-portal/guide-for-the-new-zealand-curriculum-years-0-to-8/year-7-new-zealand-curriculum/mathematics-and-statistics-in-year-7"
+                >Mathematics and Statistics in Year 7</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.education.govt.nz/parents-and-caregivers/schools-year-0-13/parent-portal/guide-for-the-new-zealand-curriculum-years-0-to-8/year-8-new-zealand-curriculum/maths-and-statistics-in-year-8"
+                >Mathematics and Statistics in Year 8</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.education.govt.nz/parents-and-caregivers/schools-year-0-13/parent-portal/guide-for-the-new-zealand-curriculum-years-0-to-8"
+                >Guide for the New Zealand Curriculum, Years 0 to 8</a
+              >
+              (parent portal)
+            </li>
+            <li>
+              <a
+                href="https://newzealandcurriculum.tahurangi.education.govt.nz/nzc---mathematics-and-statistics-phase-3-years-7-8/5637289333.p"
+                >NZ Curriculum: Mathematics and statistics, Phase 3 (Years 7–8)</a
+              >
+              (Tāhūrangi)
+            </li>
+          </ul>
+          <p>
+            Read December 2026. The curriculum is being updated for 2027, so check these pages for
+            the latest.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Credits</summary>
+        <div class="body">
+          <p>
+            Bird recordings (tūī, korimako, pīwakawaka, kiwi and kākāpō): Source: Department of
+            Conservation (NZ), used under
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, from
+            <a href="https://www.doc.govt.nz/nature/native-animals/birds/bird-songs-and-calls/"
+              >doc.govt.nz</a
+            >.
+          </p>
+          <p>
+            Curriculum content follows the Ministry of Education's "Mathematics and statistics in
+            Year 6, 7 and 8" pages for parents. Font: Lexend, SIL Open Font License. Every drawing,
+            game and sound was made for this game; the arcade games borrow only familiar game
+            mechanics, never another game's art, names or sounds.
+          </p>
+        </div>
+      </details>
+
+      <footer>
+        <p>Screenshots are from a demo farm with made-up progress.</p>
+        <p><a href="./">Open the game →</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
